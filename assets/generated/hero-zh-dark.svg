@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="218" viewBox="0 0 860 218" role="img" aria-label="LuckyE — The best people in life are free.">
+  <title>LuckyE — The best people in life are free.</title>
+  <style>
+    .kicker { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10px; letter-spacing: 1.8px; fill: #caa44f; }
+    .title { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "Times New Roman", serif; font-size: 40px; font-weight: 600; letter-spacing: 0.4px; fill: #edeae2; }
+    .quote { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "Times New Roman", serif; font-size: 16.5px; font-style: italic; letter-spacing: 0.3px; fill: #a09a90; }
+    .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Helvetica Neue", sans-serif; font-size: 12px; letter-spacing: 0.8px; fill: #6f6a63; }
+    .micro { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 9px; letter-spacing: 1.2px; fill: #6f6a63; }
+
+    .sway-a { transform-origin: 600px 44px; animation: swayA 8.4s ease-in-out infinite; }
+    .sway-b { transform-origin: 692px 44px; animation: swayB 9.8s ease-in-out infinite; }
+    .sway-c { transform-origin: 778px 44px; animation: swayC 7.6s ease-in-out infinite; }
+    .twinkle { animation: twinkle 5.2s ease-in-out infinite; }
+    .spark-1 { animation: spark 6.4s ease-in-out infinite; }
+    .spark-2 { animation: spark 7.8s ease-in-out 1.8s infinite; }
+
+    @keyframes swayA {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+    @keyframes swayB {
+      0%, 100% { transform: rotate(1.1deg); }
+      50% { transform: rotate(-1.2deg); }
+    }
+    @keyframes swayC {
+      0%, 100% { transform: rotate(-1.3deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.62; }
+    }
+    @keyframes spark {
+      0%, 100% { opacity: 0.18; }
+      50% { opacity: 0.78; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sway-a, .sway-b, .sway-c, .twinkle, .spark-1, .spark-2 { animation: none; }
+    }
+  </style>
+
+  <!-- Outer museum plate -->
+  <rect x="0.5" y="0.5" width="859" height="217" rx="12" fill="#131211" stroke="#2b2926" stroke-width="1"/>
+
+  <!-- Archival corner crop marks -->
+  <g stroke="#caa44f" stroke-width="1" stroke-opacity="0.55" fill="none">
+    <path d="M 16 26 L 16 16 L 26 16"/>
+    <path d="M 834 16 L 844 16 L 844 26"/>
+    <path d="M 16 192 L 16 202 L 26 202"/>
+    <path d="M 834 202 L 844 202 L 844 192"/>
+  </g>
+
+  <!-- Left editorial typography -->
+  <text x="40" y="47" class="kicker">CATALOGUE · EST. 2019 · @a1024053774</text>
+  <text x="40" y="102" class="title">LuckyE</text>
+  <text x="40" y="137" class="quote">“The best people in life are free.”</text>
+
+  <line x1="40" y1="164" x2="486" y2="164" stroke="#2b2926" stroke-width="1"/>
+  <text x="40" y="186" class="sub">桌面工具 · Agent 工作台 · 工程护栏</text>
+
+  <!-- Subtle vertical museum separator -->
+  <line x1="528" y1="30" x2="528" y2="188" stroke="#2b2926" stroke-width="1" stroke-dasharray="2 4"/>
+
+  <!-- Right suspended gallery mobile -->
+  <g>
+    <!-- Horizontal brass wire & mounting pins -->
+    <line x1="556" y1="44" x2="822" y2="44" stroke="#4a463f" stroke-width="1"/>
+    <circle cx="556" cy="44" r="2.2" fill="#caa44f"/>
+    <circle cx="822" cy="44" r="2.2" fill="#caa44f"/>
+
+    <!-- Ambient quiet stars -->
+    <path class="spark-1" d="M 646 70 L 647.4 73.6 L 651 75 L 647.4 76.4 L 646 80 L 644.6 76.4 L 641 75 L 644.6 73.6 Z" fill="#caa44f"/>
+    <path class="spark-2" d="M 738 158 L 739.1 160.9 L 742 162 L 739.1 163.1 L 738 166 L 736.9 163.1 L 734 162 L 736.9 160.9 Z" fill="#caa44f"/>
+
+    <!-- Charm A: Hanging paper slip (nod to EnCopy) -->
+    <g class="sway-a">
+      <circle cx="600" cy="44" r="1.6" fill="#4a463f"/>
+      <line x1="600" y1="44" x2="600" y2="82" stroke="#4a463f" stroke-width="1"/>
+      <rect x="596" y="79" width="8" height="5" rx="1" fill="#caa44f" opacity="0.85"/>
+      <rect x="580" y="83" width="40" height="52" rx="2.5" fill="#1d1b19" stroke="#2b2926" stroke-width="1"/>
+      <line x1="588" y1="97" x2="612" y2="97" stroke="#6f6a63" stroke-width="1" stroke-linecap="round"/>
+      <line x1="588" y1="106" x2="607" y2="106" stroke="#6f6a63" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+      <line x1="588" y1="115" x2="610" y2="115" stroke="#6f6a63" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+      <circle cx="600" cy="126" r="1.6" fill="#caa44f" opacity="0.8"/>
+    </g>
+
+    <!-- Charm B: Suspended four-point gilt star (center focal) -->
+    <g class="sway-b">
+      <circle cx="692" cy="44" r="1.6" fill="#4a463f"/>
+      <line x1="692" y1="44" x2="692" y2="106" stroke="#4a463f" stroke-width="1"/>
+      <circle class="twinkle" cx="692" cy="126" r="24" fill="none" stroke="#caa44f" stroke-width="0.9" stroke-dasharray="2 3"/>
+      <circle class="twinkle" cx="692" cy="126" r="15" fill="#caa44f" opacity="0.14"/>
+      <path d="M 692 106 L 695.8 122.2 L 712 126 L 695.8 129.8 L 692 146 L 688.2 129.8 L 672 126 L 688.2 122.2 Z" fill="#caa44f"/>
+      <circle cx="692" cy="126" r="2.2" fill="#131211"/>
+    </g>
+
+    <!-- Charm C: Miniature gallery frame (nod to EnWallPaper) -->
+    <g class="sway-c">
+      <circle cx="778" cy="44" r="1.6" fill="#4a463f"/>
+      <line x1="778" y1="44" x2="778" y2="78" stroke="#4a463f" stroke-width="1"/>
+      <rect x="756" y="78" width="44" height="56" rx="2" fill="#1d1b19" stroke="#caa44f" stroke-width="1" stroke-opacity="0.75"/>
+      <rect x="763" y="85" width="30" height="36" fill="#131211" stroke="#2b2926" stroke-width="0.8"/>
+      <!-- Tiny mountain & moon motif (遠山江浸月) -->
+      <circle cx="785" cy="94" r="3" fill="#caa44f" opacity="0.75"/>
+      <path d="M 763 116 L 772 105 L 780 112 L 786 107 L 793 116 Z" fill="#6f6a63" opacity="0.45"/>
+      <line x1="769" y1="127" x2="787" y2="127" stroke="#6f6a63" stroke-width="1" opacity="0.65"/>
+    </g>
+
+    <text x="689" y="186" text-anchor="middle" class="micro">NO. 01 — ARCHIVAL EDITION</text>
+  </g>
+</svg>

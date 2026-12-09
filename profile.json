@@ -1,0 +1,182 @@
+{
+  "username": "a1024053774",
+  "display_name": "LuckyE",
+  "since_year": 2019,
+  "tagline": "The best people in life are free.",
+  "blog_url": "https://a1024053774.github.io",
+  "x_url": "https://x.com/smallgodgirl",
+  "subtitle": {
+    "zh": "桌面工具 · Agent 工作台 · 工程护栏",
+    "en": "macOS Utilities · Agent Workbenches · Guardrails"
+  },
+  "featured": [
+    {
+      "index": "01",
+      "repo": "EnCopy",
+      "slug": "encopy",
+      "group": "desktop",
+      "tag": "Swift · C#",
+      "zh": {
+        "kicker": "MACOS · WINDOWS",
+        "lines": [
+          "复制过的东西挂在屏幕顶部的一根绳上，",
+          "按 ⌥C 挑一件，⏎ 贴回正在打字的地方。"
+        ]
+      },
+      "en": {
+        "kicker": "MACOS · WINDOWS",
+        "lines": [
+          "Clipboard history hung on a line at the top",
+          "of your screen. ⌥C to pick, ⏎ to paste."
+        ]
+      }
+    },
+    {
+      "index": "02",
+      "repo": "EnWallPaper",
+      "slug": "enwallpaper",
+      "group": "desktop",
+      "tag": "Swift · AppKit",
+      "zh": {
+        "kicker": "MACOS · GALLERY",
+        "lines": [
+          "把美术馆的一面墙挂在 Mac 桌面上：",
+          "名画与每日摄影，21 种展墙、打光与展签。"
+        ]
+      },
+      "en": {
+        "kicker": "MACOS · GALLERY",
+        "lines": [
+          "Hang a gallery wall on your Mac desktop:",
+          "paintings, photography, lighting & placards."
+        ]
+      }
+    },
+    {
+      "index": "03",
+      "repo": "GeoShift",
+      "slug": "geoshift",
+      "group": "desktop",
+      "tag": "Swift",
+      "zh": {
+        "kicker": "MACOS · MENU BAR",
+        "lines": [
+          "菜单栏小工具：系统定位模拟、双时区时钟，",
+          "以及按日出日落自动切换深浅色外观。"
+        ]
+      },
+      "en": {
+        "kicker": "MACOS · MENU BAR",
+        "lines": [
+          "Location simulation, dual time-zone clock,",
+          "and sunrise-to-sunset appearance switching."
+        ]
+      }
+    },
+    {
+      "index": "04",
+      "repo": "ohmyzsh-gui",
+      "slug": "ohmyzsh-gui",
+      "group": "desktop",
+      "tag": "Rust · Tauri 2",
+      "zh": {
+        "kicker": "CROSS-PLATFORM · CLI UI",
+        "lines": [
+          "基于 Tauri 2 的跨平台桌面端，可视化管理",
+          "Oh My Zsh 配置与 GitHub 插件。"
+        ]
+      },
+      "en": {
+        "kicker": "CROSS-PLATFORM · CLI UI",
+        "lines": [
+          "Cross-platform Oh My Zsh configuration",
+          "and GitHub plugin manager built with Tauri 2."
+        ]
+      }
+    },
+    {
+      "index": "05",
+      "repo": "Enchanted",
+      "slug": "enchanted",
+      "group": "agent",
+      "tag": "TypeScript · Electron",
+      "zh": {
+        "kicker": "MULTI-AGENT WORKBENCH",
+        "lines": [
+          "让 Claude Code、Codex、agy 与 opencode",
+          "在门禁下协作的 macOS 多智能体工作台。"
+        ]
+      },
+      "en": {
+        "kicker": "MULTI-AGENT WORKBENCH",
+        "lines": [
+          "macOS workbench orchestrating Claude Code,",
+          "Codex, agy & opencode behind quality gates."
+        ]
+      }
+    },
+    {
+      "index": "06",
+      "repo": "claude-session-tree",
+      "slug": "claude-session-tree",
+      "group": "agent",
+      "tag": "Claude Plugin",
+      "zh": {
+        "kicker": "CLAUDE DESKTOP PANE",
+        "lines": [
+          "四层会话树面板（父组→子组→项目→会话），",
+          "带颜色与状态汇总，切换账号不丢失。"
+        ]
+      },
+      "en": {
+        "kicker": "CLAUDE DESKTOP PANE",
+        "lines": [
+          "Four-level session tree for Claude Desktop:",
+          "colours, live status & cross-account persistence."
+        ]
+      }
+    },
+    {
+      "index": "07",
+      "repo": "agent-skills-index",
+      "slug": "agent-skills-index",
+      "group": "agent",
+      "tag": "Python · Catalog",
+      "zh": {
+        "kicker": "SKILLS INDEX · HOOKS",
+        "lines": [
+          "可复用 Agent Skills 的统一发现与安装索引，",
+          "收口 11 项工程技能与跨仓库检查 hooks。"
+        ]
+      },
+      "en": {
+        "kicker": "SKILLS INDEX · HOOKS",
+        "lines": [
+          "Canonical discovery & installation catalog",
+          "for 11 reusable Agent Skills and shared hooks."
+        ]
+      }
+    },
+    {
+      "index": "08",
+      "repo": "design-integrity-guardrails",
+      "slug": "design-integrity-guardrails",
+      "group": "agent",
+      "tag": "Python · Guardrails",
+      "zh": {
+        "kicker": "CODING GUARDRAILS",
+        "lines": [
+          "面向 Codex 与 Claude Code 的架构护栏：",
+          "拦住宽泛异常捕获、投机降级与绕路补丁。"
+        ]
+      },
+      "en": {
+        "kicker": "CODING GUARDRAILS",
+        "lines": [
+          "AGENTS.md, review skill & deterministic hooks",
+          "against speculative catches and API detours."
+        ]
+      }
+    }
+  ]
+}

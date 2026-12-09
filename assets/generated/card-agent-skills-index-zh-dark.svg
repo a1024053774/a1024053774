@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="158" viewBox="0 0 420 158" role="img" aria-label="agent-skills-index">
+  <title>agent-skills-index</title>
+  <style>
+    .idx { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 600; letter-spacing: 1px; fill: #caa44f; }
+    .kicker { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 9.5px; letter-spacing: 1.2px; fill: #6f6a63; }
+    .badge { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10px; letter-spacing: 0.4px; fill: #a09a90; }
+    .title { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 600; letter-spacing: 0.2px; fill: #edeae2; }
+    .desc { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Helvetica Neue", sans-serif; font-size: 12.5px; fill: #a09a90; }
+    .foot { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10px; letter-spacing: 0.4px; fill: #6f6a63; }
+    .fresh { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10px; letter-spacing: 0.3px; fill: #a09a90; }
+
+    .pulse-ring { transform-origin: 344.8px 138.5px; animation: pulseRing 3.6s ease-in-out infinite; }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.16; transform: scale(0.85); }
+      50% { opacity: 0.46; transform: scale(1.25); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-ring { animation: none; }
+    }
+  </style>
+
+  <!-- Placard frame -->
+  <rect x="0.5" y="0.5" width="419" height="157" rx="10" fill="#131211" stroke="#2b2926" stroke-width="1"/>
+  <!-- Quiet gilt top accent notch -->
+  <line x1="24" y1="0.5" x2="54" y2="0.5" stroke="#caa44f" stroke-width="1.8"/>
+
+  <!-- Top row: index + kicker | live release & stars -->
+  <text x="24" y="29" class="idx">07</text>
+  <text x="45" y="29" class="kicker">SKILLS INDEX · HOOKS</text>
+  <text x="396" y="29" text-anchor="end" class="badge"><tspan fill="#caa44f">★</tspan> 1</text>
+
+  <!-- Title & description -->
+  <text x="24" y="61" class="title">agent-skills-index</text>
+  <text x="24" y="87" class="desc">可复用 Agent Skills 的统一发现与安装索引，</text>
+  <text x="24" y="106" class="desc">收口 11 项工程技能与跨仓库检查 hooks。</text>
+
+  <!-- Footer hairline -->
+  <line x1="24" y1="122" x2="396" y2="122" stroke="#2b2926" stroke-width="1"/>
+  <text x="24" y="142" class="foot">Python · Catalog</text>
+    <circle class="pulse-ring" cx="344.8" cy="138.5" r="5" fill="#caa44f" opacity="0.22"/>
+    <circle cx="344.8" cy="138.5" r="2.6" fill="#caa44f"/>
+  <text x="396" y="142" text-anchor="end" class="fresh">今日更新</text>
+</svg>
