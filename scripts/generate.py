@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate dark/light gallery-placard SVGs for the a1024053774 GitHub Profile."""
+"""Generate GitHub-native dark/light editorial SVGs for the a1024053774 Profile."""
 
 from __future__ import annotations
 
@@ -40,10 +40,20 @@ query($login: String!) {
         homepageUrl
         primaryLanguage {
           name
+          color
         }
         latestRelease {
           tagName
           publishedAt
+        }
+        defaultBranchRef {
+          target {
+            ... on Commit {
+              history {
+                totalCount
+              }
+            }
+          }
         }
       }
     }
@@ -62,34 +72,40 @@ query($login: String!) {
 }
 """
 
+# Native GitHub Primer-aligned monochrome gallery tokens:
+# Zero beige/brown sticker contrast on GitHub's pure white (#ffffff) and slate dark (#0d1117) canvases.
 THEMES: dict[str, dict[str, str]] = {
     "light": {
-        "paper": "#f5f2eb",
-        "raised": "#ebe6dc",
-        "ink": "#141413",
-        "muted": "#5c5852",
-        "subtle": "#8a847b",
-        "hairline": "#dbd5c9",
-        "gilt": "#967630",
-        "gilt_soft": "#c4a862",
-        "bar_base": "#b8b1a5",
-        "bar_hi": "#967630",
-        "wire": "#b8b0a1",
-        "card_shadow_accent": "#e8e2d5",
+        "surface": "#ffffff",
+        "subtle_bg": "#f6f8fa",
+        "pill_bg": "#f6f8fa",
+        "ink": "#1f2328",
+        "muted": "#59636e",
+        "subtle": "#818b98",
+        "border": "#d1d9e0",
+        "divider": "#eaeef2",
+        "wire": "#afb8c1",
+        "star_hi": "#bf8700",
+        "live": "#1f883d",
+        "bar_base": "#d0d7de",
+        "bar_mid": "#8c959f",
+        "bar_hi": "#1f2328",
     },
     "dark": {
-        "paper": "#131211",
-        "raised": "#1d1b19",
-        "ink": "#edeae2",
-        "muted": "#a09a90",
-        "subtle": "#6f6a63",
-        "hairline": "#2b2926",
-        "gilt": "#caa44f",
-        "gilt_soft": "#8e7337",
-        "bar_base": "#48443e",
-        "bar_hi": "#caa44f",
-        "wire": "#4a463f",
-        "card_shadow_accent": "#1a1816",
+        "surface": "#0d1117",
+        "subtle_bg": "#161b22",
+        "pill_bg": "#161b22",
+        "ink": "#e6edf3",
+        "muted": "#8d96a0",
+        "subtle": "#6e7681",
+        "border": "#30363d",
+        "divider": "#212830",
+        "wire": "#484f58",
+        "star_hi": "#d29922",
+        "live": "#3fb950",
+        "bar_base": "#30363d",
+        "bar_mid": "#6e7681",
+        "bar_hi": "#e6edf3",
     },
 }
 
@@ -97,9 +113,46 @@ SERIF = "\"Songti SC\", \"STSong\", \"Noto Serif CJK SC\", Georgia, \"Times New 
 SANS = "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", \"Helvetica Neue\", sans-serif"
 MONO = "ui-monospace, \"SFMono-Regular\", Menlo, Monaco, Consolas, monospace"
 
+# Crisp 16x16 GitHub Octicon vector paths (scaled to 12x12 inside cards)
+ICON_STAR = (
+    "M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 "
+    ".416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 "
+    "12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 "
+    "6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+)
+ICON_FORK = (
+    "M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878"
+    "a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128"
+    "a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878"
+    "a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 "
+    "1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 "
+    "0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"
+)
+ICON_COMMIT = (
+    "M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32"
+    "a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75"
+    "a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"
+)
+
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
+
+
+def approx_text_px(text: str, font_size: float, mono: bool = False) -> float:
+    total = 0.0
+    for ch in text:
+        if ord(ch) > 127:
+            total += font_size * 1.02
+        elif mono:
+            total += font_size * 0.61
+        elif ch in "ilI1.,·/| ":
+            total += font_size * 0.34
+        elif ch in "MW@#":
+            total += font_size * 0.82
+        else:
+            total += font_size * 0.56
+    return total
 
 
 def fetch_github_data(username: str, token: str) -> dict[str, Any]:
@@ -175,18 +228,18 @@ def render_hero(cfg: dict[str, Any], lang: str, theme_name: str) -> str:
     kicker = f"CATALOGUE · EST. {since_year} · @{username}"
     quote = f"“{tagline}”"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="218" viewBox="0 0 860 218" role="img" aria-label="{display_name} — {tagline}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="214" viewBox="0 0 860 214" role="img" aria-label="{display_name} — {tagline}">
   <title>{display_name} — {tagline}</title>
   <style>
-    .kicker {{ font-family: {MONO}; font-size: 10px; letter-spacing: 1.8px; fill: {t['gilt']}; }}
+    .kicker {{ font-family: {MONO}; font-size: 10px; letter-spacing: 1.6px; fill: {t['subtle']}; }}
     .title {{ font-family: {SERIF}; font-size: 40px; font-weight: 600; letter-spacing: 0.4px; fill: {t['ink']}; }}
     .quote {{ font-family: {SERIF}; font-size: 16.5px; font-style: italic; letter-spacing: 0.3px; fill: {t['muted']}; }}
     .sub {{ font-family: {SANS}; font-size: 12px; letter-spacing: 0.8px; fill: {t['subtle']}; }}
     .micro {{ font-family: {MONO}; font-size: 9px; letter-spacing: 1.2px; fill: {t['subtle']}; }}
 
-    .sway-a {{ transform-origin: 600px 44px; animation: swayA 8.4s ease-in-out infinite; }}
-    .sway-b {{ transform-origin: 692px 44px; animation: swayB 9.8s ease-in-out infinite; }}
-    .sway-c {{ transform-origin: 778px 44px; animation: swayC 7.6s ease-in-out infinite; }}
+    .sway-a {{ transform-origin: 604px 44px; animation: swayA 8.4s ease-in-out infinite; }}
+    .sway-b {{ transform-origin: 694px 44px; animation: swayB 9.8s ease-in-out infinite; }}
+    .sway-c {{ transform-origin: 780px 44px; animation: swayC 7.6s ease-in-out infinite; }}
     .twinkle {{ animation: twinkle 5.2s ease-in-out infinite; }}
     .spark-1 {{ animation: spark 6.4s ease-in-out infinite; }}
     .spark-2 {{ animation: spark 7.8s ease-in-out 1.8s infinite; }}
@@ -205,85 +258,89 @@ def render_hero(cfg: dict[str, Any], lang: str, theme_name: str) -> str:
     }}
     @keyframes twinkle {{
       0%, 100% {{ opacity: 0.22; }}
-      50% {{ opacity: 0.62; }}
+      50% {{ opacity: 0.65; }}
     }}
     @keyframes spark {{
-      0%, 100% {{ opacity: 0.18; }}
-      50% {{ opacity: 0.78; }}
+      0%, 100% {{ opacity: 0.16; }}
+      50% {{ opacity: 0.72; }}
     }}
     @media (prefers-reduced-motion: reduce) {{
       .sway-a, .sway-b, .sway-c, .twinkle, .spark-1, .spark-2 {{ animation: none; }}
     }}
   </style>
 
-  <!-- Outer museum plate -->
-  <rect x="0.5" y="0.5" width="859" height="217" rx="12" fill="{t['paper']}" stroke="{t['hairline']}" stroke-width="1"/>
+  <defs>
+    <clipPath id="hero-clip">
+      <rect x="0.5" y="0.5" width="859" height="213" rx="10"/>
+    </clipPath>
+  </defs>
 
-  <!-- Archival corner crop marks -->
-  <g stroke="{t['gilt']}" stroke-width="1" stroke-opacity="0.55" fill="none">
-    <path d="M 16 26 L 16 16 L 26 16"/>
-    <path d="M 834 16 L 844 16 L 844 26"/>
-    <path d="M 16 192 L 16 202 L 26 202"/>
-    <path d="M 834 202 L 844 202 L 844 192"/>
+  <!-- Native GitHub surface frame -->
+  <rect x="0.5" y="0.5" width="859" height="213" rx="10" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
+  <!-- Quiet monochrome right gallery alcove -->
+  <rect x="530" y="0.5" width="329.5" height="213" fill="{t['subtle_bg']}" clip-path="url(#hero-clip)"/>
+  <line x1="530" y1="0.5" x2="530" y2="213.5" stroke="{t['divider']}" stroke-width="1"/>
+
+  <!-- Subtle darkroom corner crop marks -->
+  <g stroke="{t['subtle']}" stroke-width="1" stroke-opacity="0.55" fill="none">
+    <path d="M 16 25 L 16 16 L 25 16"/>
+    <path d="M 835 16 L 844 16 L 844 25"/>
+    <path d="M 16 189 L 16 198 L 25 198"/>
+    <path d="M 835 198 L 844 198 L 844 189"/>
   </g>
 
   <!-- Left editorial typography -->
-  <text x="40" y="47" class="kicker">{kicker}</text>
-  <text x="40" y="102" class="title">{display_name}</text>
-  <text x="40" y="137" class="quote">{quote}</text>
+  <text x="38" y="47" class="kicker">{kicker}</text>
+  <text x="38" y="101" class="title">{display_name}</text>
+  <text x="38" y="135" class="quote">{quote}</text>
 
-  <line x1="40" y1="164" x2="486" y2="164" stroke="{t['hairline']}" stroke-width="1"/>
-  <text x="40" y="186" class="sub">{subtitle}</text>
+  <line x1="38" y1="160" x2="490" y2="160" stroke="{t['divider']}" stroke-width="1"/>
+  <text x="38" y="182" class="sub">{subtitle}</text>
 
-  <!-- Subtle vertical museum separator -->
-  <line x1="528" y1="30" x2="528" y2="188" stroke="{t['hairline']}" stroke-width="1" stroke-dasharray="2 4"/>
-
-  <!-- Right suspended gallery mobile -->
+  <!-- Right suspended monochrome gallery mobile -->
   <g>
-    <!-- Horizontal brass wire & mounting pins -->
-    <line x1="556" y1="44" x2="822" y2="44" stroke="{t['wire']}" stroke-width="1"/>
-    <circle cx="556" cy="44" r="2.2" fill="{t['gilt']}"/>
-    <circle cx="822" cy="44" r="2.2" fill="{t['gilt']}"/>
+    <line x1="560" y1="44" x2="824" y2="44" stroke="{t['wire']}" stroke-width="1"/>
+    <circle cx="560" cy="44" r="2.2" fill="{t['ink']}" opacity="0.65"/>
+    <circle cx="824" cy="44" r="2.2" fill="{t['ink']}" opacity="0.65"/>
 
-    <!-- Ambient quiet stars -->
-    <path class="spark-1" d="M 646 70 L 647.4 73.6 L 651 75 L 647.4 76.4 L 646 80 L 644.6 76.4 L 641 75 L 644.6 73.6 Z" fill="{t['gilt']}"/>
-    <path class="spark-2" d="M 738 158 L 739.1 160.9 L 742 162 L 739.1 163.1 L 738 166 L 736.9 163.1 L 734 162 L 736.9 160.9 Z" fill="{t['gilt']}"/>
+    <!-- Ambient quiet micro-stars -->
+    <path class="spark-1" d="M 650 69 L 651.3 72.7 L 655 74 L 651.3 75.3 L 650 79 L 648.7 75.3 L 645 74 L 648.7 72.7 Z" fill="{t['star_hi']}"/>
+    <path class="spark-2" d="M 740 155 L 741.1 157.9 L 744 159 L 741.1 160.1 L 740 163 L 738.9 160.1 L 736 159 L 738.9 157.9 Z" fill="{t['subtle']}"/>
 
     <!-- Charm A: Hanging paper slip (nod to EnCopy) -->
     <g class="sway-a">
-      <circle cx="600" cy="44" r="1.6" fill="{t['wire']}"/>
-      <line x1="600" y1="44" x2="600" y2="82" stroke="{t['wire']}" stroke-width="1"/>
-      <rect x="596" y="79" width="8" height="5" rx="1" fill="{t['gilt']}" opacity="0.85"/>
-      <rect x="580" y="83" width="40" height="52" rx="2.5" fill="{t['raised']}" stroke="{t['hairline']}" stroke-width="1"/>
-      <line x1="588" y1="97" x2="612" y2="97" stroke="{t['subtle']}" stroke-width="1" stroke-linecap="round"/>
-      <line x1="588" y1="106" x2="607" y2="106" stroke="{t['subtle']}" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
-      <line x1="588" y1="115" x2="610" y2="115" stroke="{t['subtle']}" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
-      <circle cx="600" cy="126" r="1.6" fill="{t['gilt']}" opacity="0.8"/>
+      <circle cx="604" cy="44" r="1.5" fill="{t['wire']}"/>
+      <line x1="604" y1="44" x2="604" y2="80" stroke="{t['wire']}" stroke-width="1"/>
+      <rect x="600" y="77" width="8" height="5" rx="1" fill="{t['muted']}"/>
+      <rect x="584" y="81" width="40" height="52" rx="2.5" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
+      <line x1="592" y1="95" x2="616" y2="95" stroke="{t['muted']}" stroke-width="1.1" stroke-linecap="round"/>
+      <line x1="592" y1="104" x2="611" y2="104" stroke="{t['subtle']}" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
+      <line x1="592" y1="113" x2="614" y2="113" stroke="{t['subtle']}" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+      <circle cx="604" cy="124" r="1.5" fill="{t['star_hi']}" opacity="0.85"/>
     </g>
 
-    <!-- Charm B: Suspended four-point gilt star (center focal) -->
+    <!-- Charm B: Suspended four-point star (center focal) -->
     <g class="sway-b">
-      <circle cx="692" cy="44" r="1.6" fill="{t['wire']}"/>
-      <line x1="692" y1="44" x2="692" y2="106" stroke="{t['wire']}" stroke-width="1"/>
-      <circle class="twinkle" cx="692" cy="126" r="24" fill="none" stroke="{t['gilt']}" stroke-width="0.9" stroke-dasharray="2 3"/>
-      <circle class="twinkle" cx="692" cy="126" r="15" fill="{t['gilt']}" opacity="0.14"/>
-      <path d="M 692 106 L 695.8 122.2 L 712 126 L 695.8 129.8 L 692 146 L 688.2 129.8 L 672 126 L 688.2 122.2 Z" fill="{t['gilt']}"/>
-      <circle cx="692" cy="126" r="2.2" fill="{t['paper']}"/>
+      <circle cx="694" cy="44" r="1.5" fill="{t['wire']}"/>
+      <line x1="694" y1="44" x2="694" y2="104" stroke="{t['wire']}" stroke-width="1"/>
+      <circle class="twinkle" cx="694" cy="124" r="24" fill="none" stroke="{t['star_hi']}" stroke-width="0.9" stroke-dasharray="2 3"/>
+      <circle class="twinkle" cx="694" cy="124" r="15" fill="{t['star_hi']}" opacity="0.14"/>
+      <path d="M 694 104 L 697.8 120.2 L 714 124 L 697.8 127.8 L 694 144 L 690.2 127.8 L 674 124 L 690.2 120.2 Z" fill="{t['ink']}"/>
+      <circle cx="694" cy="124" r="2.3" fill="{t['star_hi']}"/>
     </g>
 
-    <!-- Charm C: Miniature gallery frame (nod to EnWallPaper) -->
+    <!-- Charm C: Miniature gallery frame (nod to EnWallPaper & 遠山江浸月) -->
     <g class="sway-c">
-      <circle cx="778" cy="44" r="1.6" fill="{t['wire']}"/>
-      <line x1="778" y1="44" x2="778" y2="78" stroke="{t['wire']}" stroke-width="1"/>
-      <rect x="756" y="78" width="44" height="56" rx="2" fill="{t['raised']}" stroke="{t['gilt']}" stroke-width="1" stroke-opacity="0.75"/>
-      <rect x="763" y="85" width="30" height="36" fill="{t['paper']}" stroke="{t['hairline']}" stroke-width="0.8"/>
-      <!-- Tiny mountain & moon motif (遠山江浸月) -->
-      <circle cx="785" cy="94" r="3" fill="{t['gilt']}" opacity="0.75"/>
-      <path d="M 763 116 L 772 105 L 780 112 L 786 107 L 793 116 Z" fill="{t['subtle']}" opacity="0.45"/>
-      <line x1="769" y1="127" x2="787" y2="127" stroke="{t['subtle']}" stroke-width="1" opacity="0.65"/>
+      <circle cx="780" cy="44" r="1.5" fill="{t['wire']}"/>
+      <line x1="780" y1="44" x2="780" y2="76" stroke="{t['wire']}" stroke-width="1"/>
+      <rect x="758" y="76" width="44" height="56" rx="2" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
+      <rect x="765" y="83" width="30" height="36" fill="{t['subtle_bg']}" stroke="{t['divider']}" stroke-width="0.8"/>
+      <circle cx="787" cy="92" r="3" fill="{t['star_hi']}" opacity="0.8"/>
+      <path d="M 765 114 L 774 103 L 782 110 L 788 105 L 795 114 Z" fill="{t['muted']}" opacity="0.45"/>
+      <line x1="771" y1="125" x2="789" y2="125" stroke="{t['subtle']}" stroke-width="1" opacity="0.65"/>
     </g>
 
-    <text x="689" y="186" text-anchor="middle" class="micro">NO. 01 — ARCHIVAL EDITION</text>
+    <text x="694" y="182" text-anchor="middle" class="micro">NO. 01 — ARCHIVAL EDITION</text>
   </g>
 </svg>
 """
@@ -302,81 +359,156 @@ def render_card(
     kicker = esc(item[lang]["kicker"])
     line1 = esc(item[lang]["lines"][0])
     line2 = esc(item[lang]["lines"][1])
-    tag = esc(item["tag"])
 
     stars = int((repo_meta or {}).get("stargazerCount") or 0)
+    forks = int((repo_meta or {}).get("forkCount") or 0)
+    commits = int(
+        (((repo_meta or {}).get("defaultBranchRef") or {}).get("target") or {})
+        .get("history", {})
+        .get("totalCount")
+        or 0
+    )
     release = ((repo_meta or {}).get("latestRelease") or {}).get("tagName")
     pushed_at = (repo_meta or {}).get("pushedAt")
     has_site = bool(((repo_meta or {}).get("homepageUrl") or "").strip())
 
-    # Top-right live badge pieces (honest: omit 0 stars)
-    badge_spans: list[str] = []
-    if release:
-        badge_spans.append(esc(release))
-    if stars > 0:
-        badge_spans.append(f'<tspan fill="{t["gilt"]}">★</tspan> {stars}')
-    if not badge_spans and has_site:
-        badge_spans.append("LIVE SITE")
-    top_right_markup = "  ·  ".join(badge_spans)
+    lang_label = item.get("lang_label") or ((repo_meta or {}).get("primaryLanguage") or {}).get("name") or ""
+    lang_color = item.get("lang_color") or ((repo_meta or {}).get("primaryLanguage") or {}).get("color") or t["subtle"]
 
     freshness_label, is_recent = ("", False)
     if pushed_at:
         freshness_label, is_recent = format_freshness(pushed_at, now, lang)
     freshness_esc = esc(freshness_label)
 
-    title_size = "17" if len(item["repo"]) > 22 else "19"
-    footer_left = f"{tag}  ·  site ↗" if has_site else tag
+    # Top-right badges: crisp release pill + subtle site tag
+    top_right_elems: list[str] = []
+    right_cursor = 400.0
+    if release:
+        pill_w = round(max(44.0, approx_text_px(release, 10.0, mono=True) + 16.0), 1)
+        pill_x = round(right_cursor - pill_w, 1)
+        top_right_elems.append(
+            f'  <rect x="{pill_x}" y="14" width="{pill_w}" height="19" rx="9.5" '
+            f'fill="{t["pill_bg"]}" stroke="{t["border"]}" stroke-width="1"/>'
+        )
+        top_right_elems.append(
+            f'  <text x="{round(pill_x + pill_w / 2, 1)}" y="27" text-anchor="middle" class="pill">{esc(release)}</text>'
+        )
+        right_cursor = pill_x - 10.0
+    if has_site:
+        top_right_elems.append(
+            f'  <text x="{round(right_cursor, 1)}" y="27" text-anchor="end" class="site-hint">site ↗</text>'
+        )
+    top_right_svg = "\n".join(top_right_elems)
 
-    # Pulse dot positioned cleanly to the left of the right-aligned freshness string
-    est_width = sum(10.3 if ord(ch) > 127 else 6.3 for ch in freshness_label)
-    dot_cx = round(396 - est_width - 10, 1)
+    # Recessed footer metrics row: Language dot + ★ Stars + ⑂ Forks + ⊙ Commits
+    metrics: list[str] = []
+    cx = 20.0
+    cy = 145.0
+    text_y = 148.8
 
+    if lang_label:
+        metrics.append(f'  <circle cx="{cx + 4:.1f}" cy="{cy:.1f}" r="4" fill="{esc(lang_color)}"/>')
+        metrics.append(f'  <text x="{cx + 12:.1f}" y="{text_y}" class="meta-lang">{esc(lang_label)}</text>')
+        cx += 12.0 + approx_text_px(lang_label, 11.0, mono=False) + 14.0
+
+    # Stars (always shown)
+    star_str = f"{stars:,}"
+    star_icon_fill = t["star_hi"] if stars > 0 else t["subtle"]
+    star_text_cls = "meta-num-hi" if stars > 0 else "meta-num"
+    metrics.append(
+        f'  <g transform="translate({cx:.1f}, {cy - 6:.1f}) scale(0.75)">'
+        f'<path d="{ICON_STAR}" fill="{star_icon_fill}"/></g>'
+    )
+    metrics.append(f'  <text x="{cx + 16:.1f}" y="{text_y}" class="{star_text_cls}">{star_str}</text>')
+    cx += 16.0 + approx_text_px(star_str, 11.0, mono=True) + 14.0
+
+    # Forks (always shown)
+    fork_str = f"{forks:,}"
+    fork_icon_fill = t["muted"] if forks > 0 else t["subtle"]
+    metrics.append(
+        f'  <g transform="translate({cx:.1f}, {cy - 6:.1f}) scale(0.75)">'
+        f'<path d="{ICON_FORK}" fill="{fork_icon_fill}"/></g>'
+    )
+    metrics.append(f'  <text x="{cx + 15:.1f}" y="{text_y}" class="meta-num">{fork_str}</text>')
+    cx += 15.0 + approx_text_px(fork_str, 11.0, mono=True) + 14.0
+
+    # Commits (shown when > 0)
+    if commits > 0:
+        commit_str = f"{commits:,}"
+        metrics.append(
+            f'  <g transform="translate({cx:.1f}, {cy - 6:.1f}) scale(0.75)">'
+            f'<path d="{ICON_COMMIT}" fill="{t["subtle"]}"/></g>'
+        )
+        metrics.append(f'  <text x="{cx + 17:.1f}" y="{text_y}" class="meta-num">{commit_str}</text>')
+
+    metrics_svg = "\n".join(metrics)
+
+    # Live pulse dot to the left of right-aligned freshness
+    fresh_px = approx_text_px(freshness_label, 10.0, mono=True)
+    dot_cx = round(400.0 - fresh_px - 9.5, 1)
     pulse_markup = ""
     if is_recent and freshness_label:
-        pulse_markup = f"""
-    <circle class="pulse-ring" cx="{dot_cx}" cy="138.5" r="5" fill="{t['gilt']}" opacity="0.22"/>
-    <circle cx="{dot_cx}" cy="138.5" r="2.6" fill="{t['gilt']}"/>"""
+        pulse_markup = (
+            f'  <circle class="pulse-ring" cx="{dot_cx}" cy="{cy:.1f}" r="4.8" fill="{t["live"]}" opacity="0.22"/>\n'
+            f'  <circle cx="{dot_cx}" cy="{cy:.1f}" r="2.5" fill="{t["live"]}"/>'
+        )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="158" viewBox="0 0 420 158" role="img" aria-label="{repo_name}">
+    title_size = "17" if len(item["repo"]) > 22 else "18.5"
+    clip_id = f"clip-{item['slug']}-{theme_name}"
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="166" viewBox="0 0 420 166" role="img" aria-label="{repo_name}">
   <title>{repo_name}</title>
   <style>
-    .idx {{ font-family: {MONO}; font-size: 10px; font-weight: 600; letter-spacing: 1px; fill: {t['gilt']}; }}
-    .kicker {{ font-family: {MONO}; font-size: 9.5px; letter-spacing: 1.2px; fill: {t['subtle']}; }}
-    .badge {{ font-family: {MONO}; font-size: 10px; letter-spacing: 0.4px; fill: {t['muted']}; }}
+    .idx {{ font-family: {MONO}; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; fill: {t['ink']}; }}
+    .kicker {{ font-family: {MONO}; font-size: 9.5px; letter-spacing: 1px; fill: {t['subtle']}; }}
+    .pill {{ font-family: {MONO}; font-size: 9.5px; font-weight: 500; fill: {t['muted']}; }}
+    .site-hint {{ font-family: {MONO}; font-size: 9.5px; fill: {t['subtle']}; }}
     .title {{ font-family: {SERIF}; font-size: {title_size}px; font-weight: 600; letter-spacing: 0.2px; fill: {t['ink']}; }}
     .desc {{ font-family: {SANS}; font-size: 12.5px; fill: {t['muted']}; }}
-    .foot {{ font-family: {MONO}; font-size: 10px; letter-spacing: 0.4px; fill: {t['subtle']}; }}
-    .fresh {{ font-family: {MONO}; font-size: 10px; letter-spacing: 0.3px; fill: {t['muted']}; }}
+    .meta-lang {{ font-family: {SANS}; font-size: 11px; fill: {t['muted']}; }}
+    .meta-num {{ font-family: {MONO}; font-size: 11px; fill: {t['muted']}; }}
+    .meta-num-hi {{ font-family: {MONO}; font-size: 11px; font-weight: 600; fill: {t['ink']}; }}
+    .fresh {{ font-family: {MONO}; font-size: 10px; fill: {t['subtle']}; }}
 
-    .pulse-ring {{ transform-origin: {dot_cx}px 138.5px; animation: pulseRing 3.6s ease-in-out infinite; }}
+    .pulse-ring {{ transform-origin: {dot_cx}px {cy:.1f}px; animation: pulseRing 3.6s ease-in-out infinite; }}
     @keyframes pulseRing {{
       0%, 100% {{ opacity: 0.16; transform: scale(0.85); }}
-      50% {{ opacity: 0.46; transform: scale(1.25); }}
+      50% {{ opacity: 0.45; transform: scale(1.25); }}
     }}
     @media (prefers-reduced-motion: reduce) {{
       .pulse-ring {{ animation: none; }}
     }}
   </style>
 
-  <!-- Placard frame -->
-  <rect x="0.5" y="0.5" width="419" height="157" rx="10" fill="{t['paper']}" stroke="{t['hairline']}" stroke-width="1"/>
-  <!-- Quiet gilt top accent notch -->
-  <line x1="24" y1="0.5" x2="54" y2="0.5" stroke="{t['gilt']}" stroke-width="1.8"/>
+  <defs>
+    <clipPath id="{clip_id}">
+      <rect x="0.5" y="0.5" width="419" height="165" rx="10"/>
+    </clipPath>
+  </defs>
 
-  <!-- Top row: index + kicker | live release & stars -->
-  <text x="24" y="29" class="idx">{index}</text>
-  <text x="45" y="29" class="kicker">{kicker}</text>
-  <text x="396" y="29" text-anchor="end" class="badge">{top_right_markup}</text>
+  <!-- Native GitHub card container -->
+  <rect x="0.5" y="0.5" width="419" height="165" rx="10" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
+
+  <!-- Recessed bottom metrics band -->
+  <rect x="0.5" y="124" width="419" height="41.5" fill="{t['subtle_bg']}" clip-path="url(#{clip_id})"/>
+  <line x1="1" y1="124" x2="419" y2="124" stroke="{t['divider']}" stroke-width="1"/>
+  <!-- Outer border crisp re-stroke over clip -->
+  <rect x="0.5" y="0.5" width="419" height="165" rx="10" fill="none" stroke="{t['border']}" stroke-width="1"/>
+
+  <!-- Top row: index + kicker | release pill & site hint -->
+  <text x="20" y="27" class="idx">{index}</text>
+  <text x="40" y="27" class="kicker">{kicker}</text>
+{top_right_svg}
 
   <!-- Title & description -->
-  <text x="24" y="61" class="title">{repo_name}</text>
-  <text x="24" y="87" class="desc">{line1}</text>
-  <text x="24" y="106" class="desc">{line2}</text>
+  <text x="20" y="58" class="title">{repo_name}</text>
+  <text x="20" y="84" class="desc">{line1}</text>
+  <text x="20" y="103" class="desc">{line2}</text>
 
-  <!-- Footer hairline -->
-  <line x1="24" y1="122" x2="396" y2="122" stroke="{t['hairline']}" stroke-width="1"/>
-  <text x="24" y="142" class="foot">{esc(footer_left)}</text>{pulse_markup}
-  <text x="396" y="142" text-anchor="end" class="fresh">{freshness_esc}</text>
+  <!-- Live repository metrics strip -->
+{metrics_svg}
+{pulse_markup}
+  <text x="400" y="148.8" text-anchor="end" class="fresh">{freshness_esc}</text>
 </svg>
 """
 
@@ -412,10 +544,9 @@ def render_pulse(
 
     start_label = format_month_label(weekly[0][0], lang) if weekly else ""
 
-    # Build 26 crisp vertical bars inside x=30..446, y=44..98 (max bar height 52px)
     bars: list[str] = []
     n_weeks = len(weekly)
-    start_x = 30.0
+    start_x = 28.0
     step = 16.0
     baseline_y = 98.0
     max_h = 50.0
@@ -424,14 +555,21 @@ def render_pulse(
         is_tail = i >= n_weeks - 4
         if count == 0:
             bars.append(
-                f'  <rect x="{x}" y="{baseline_y - 2}" width="7" height="2" rx="1" fill="{t["hairline"]}"/>'
+                f'  <rect x="{x}" y="{baseline_y - 2}" width="7" height="2" rx="1" fill="{t["divider"]}"/>'
             )
         else:
             ratio = math.sqrt(count / max_wk)
             h = max(4.5, round(ratio * max_h, 1))
             y = round(baseline_y - h, 1)
-            fill = t["bar_hi"] if (is_tail or ratio >= 0.72) else t["bar_base"]
-            opacity = "0.95" if is_tail else ("0.88" if ratio >= 0.72 else "0.78")
+            if is_tail:
+                fill = t["bar_hi"]
+                opacity = "0.92"
+            elif ratio >= 0.72:
+                fill = t["bar_hi"]
+                opacity = "0.8"
+            else:
+                fill = t["bar_mid"]
+                opacity = "0.65"
             bars.append(
                 f'  <rect x="{x}" y="{y}" width="7" height="{h}" rx="2" fill="{fill}" opacity="{opacity}"/>'
             )
@@ -446,41 +584,51 @@ def render_pulse(
     latest_ship = esc(raw_ship)
     ship_font_size = "11" if len(raw_ship) > 19 else "12.5"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="148" viewBox="0 0 860 148" role="img" aria-label="GitHub Activity Rhythm">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="150" viewBox="0 0 860 150" role="img" aria-label="GitHub Activity Rhythm">
   <title>GitHub Activity Rhythm</title>
   <style>
-    .kicker {{ font-family: {MONO}; font-size: 9.5px; letter-spacing: 1.4px; fill: {t['gilt']}; }}
-    .micro {{ font-family: {MONO}; font-size: 9.5px; letter-spacing: 0.6px; fill: {t['subtle']}; }}
-    .label {{ font-family: {SANS}; font-size: 10.5px; letter-spacing: 0.6px; fill: {t['subtle']}; }}
+    .kicker {{ font-family: {MONO}; font-size: 9.5px; font-weight: 600; letter-spacing: 1.3px; fill: {t['ink']}; }}
+    .micro {{ font-family: {MONO}; font-size: 9.5px; letter-spacing: 0.5px; fill: {t['subtle']}; }}
+    .label {{ font-family: {SANS}; font-size: 10.5px; letter-spacing: 0.5px; fill: {t['subtle']}; }}
     .val {{ font-family: {SERIF}; font-size: 22px; font-weight: 600; fill: {t['ink']}; }}
     .ship {{ font-family: {MONO}; font-size: {ship_font_size}px; font-weight: 600; fill: {t['ink']}; }}
-    .foot {{ font-family: {MONO}; font-size: 9px; letter-spacing: 1px; fill: {t['subtle']}; }}
+    .foot {{ font-family: {MONO}; font-size: 9px; letter-spacing: 0.9px; fill: {t['subtle']}; }}
 
-    .live-ring {{ transform-origin: 650px 97px; animation: livePulse 3.6s ease-in-out infinite; }}
+    .live-ring {{ transform-origin: 650px 97.5px; animation: livePulse 3.6s ease-in-out infinite; }}
     @keyframes livePulse {{
       0%, 100% {{ opacity: 0.16; transform: scale(0.85); }}
-      50% {{ opacity: 0.5; transform: scale(1.3); }}
+      50% {{ opacity: 0.48; transform: scale(1.3); }}
     }}
     @media (prefers-reduced-motion: reduce) {{
       .live-ring {{ animation: none; }}
     }}
   </style>
 
-  <!-- Outer frame -->
-  <rect x="0.5" y="0.5" width="859" height="147" rx="10" fill="{t['paper']}" stroke="{t['hairline']}" stroke-width="1"/>
+  <defs>
+    <clipPath id="pulse-clip-{theme_name}">
+      <rect x="0.5" y="0.5" width="859" height="149" rx="10"/>
+    </clipPath>
+  </defs>
 
-  <!-- Left: 26-week cadence ruler -->
+  <!-- Native GitHub surface frame -->
+  <rect x="0.5" y="0.5" width="859" height="149" rx="10" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
+  <!-- Recessed footer strip -->
+  <rect x="0.5" y="122" width="859" height="27.5" fill="{t['subtle_bg']}" clip-path="url(#pulse-clip-{theme_name})"/>
+  <line x1="1" y1="122" x2="859" y2="122" stroke="{t['divider']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="859" height="149" rx="10" fill="none" stroke="{t['border']}" stroke-width="1"/>
+
+  <!-- Left: 26-week monochrome cadence ruler -->
   <text x="28" y="29" class="kicker">{esc(chart_title)}</text>
   <text x="435" y="29" text-anchor="end" class="micro">{esc(peak_text)}</text>
-  <line x1="28" y1="98.5" x2="435" y2="98.5" stroke="{t['hairline']}" stroke-width="1"/>
+  <line x1="28" y1="98.5" x2="435" y2="98.5" stroke="{t['divider']}" stroke-width="1"/>
 {bars_svg}
   <text x="28" y="113" class="micro">{esc(start_label)}</text>
   <text x="435" y="113" text-anchor="end" class="micro">{esc(now_text)}</text>
 
   <!-- Center divider -->
-  <line x1="460" y1="20" x2="460" y2="114" stroke="{t['hairline']}" stroke-width="1"/>
+  <line x1="460" y1="18" x2="460" y2="112" stroke="{t['divider']}" stroke-width="1"/>
 
-  <!-- Right: 2x2 archival metrics -->
+  <!-- Right: 2x2 metrics -->
   <text x="484" y="29" class="label">{esc(l_repos)}</text>
   <text x="484" y="55" class="val">{orig_count}</text>
 
@@ -491,13 +639,12 @@ def render_pulse(
   <text x="484" y="106" class="val">{year_contribs}</text>
 
   <text x="644" y="81" class="label">{esc(l_ship)}</text>
-  <circle class="live-ring" cx="650" cy="97.5" r="5" fill="{t['gilt']}" opacity="0.22"/>
-  <circle cx="650" cy="97.5" r="2.6" fill="{t['gilt']}"/>
+  <circle class="live-ring" cx="650" cy="97.5" r="5" fill="{t['live']}" opacity="0.22"/>
+  <circle cx="650" cy="97.5" r="2.6" fill="{t['live']}"/>
   <text x="662" y="101.5" class="ship">{latest_ship}</text>
 
-  <!-- Quiet bottom hairline & timestamp -->
-  <line x1="28" y1="123" x2="832" y2="123" stroke="{t['hairline']}" stroke-width="1"/>
-  <text x="832" y="138" text-anchor="end" class="foot">{esc(footer)}</text>
+  <!-- Footer timestamp -->
+  <text x="832" y="139" text-anchor="end" class="foot">{esc(footer)}</text>
 </svg>
 """
 
@@ -529,7 +676,6 @@ def main() -> int:
     ]
     weekly_26 = weekly_all[-26:]
 
-    # Latest ship among featured works (by pushedAt)
     featured_with_meta = [
         (item, by_name[item["repo"]])
         for item in cfg["featured"]

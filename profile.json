@@ -15,7 +15,8 @@
       "repo": "EnCopy",
       "slug": "encopy",
       "group": "desktop",
-      "tag": "Swift · C#",
+      "lang_label": "Swift / C#",
+      "lang_color": "#F05138",
       "zh": {
         "kicker": "MACOS · WINDOWS",
         "lines": [
@@ -36,7 +37,8 @@
       "repo": "EnWallPaper",
       "slug": "enwallpaper",
       "group": "desktop",
-      "tag": "Swift · AppKit",
+      "lang_label": "Swift",
+      "lang_color": "#F05138",
       "zh": {
         "kicker": "MACOS · GALLERY",
         "lines": [
@@ -57,7 +59,8 @@
       "repo": "GeoShift",
       "slug": "geoshift",
       "group": "desktop",
-      "tag": "Swift",
+      "lang_label": "Swift",
+      "lang_color": "#F05138",
       "zh": {
         "kicker": "MACOS · MENU BAR",
         "lines": [
@@ -78,16 +81,17 @@
       "repo": "ohmyzsh-gui",
       "slug": "ohmyzsh-gui",
       "group": "desktop",
-      "tag": "Rust · Tauri 2",
+      "lang_label": "Rust",
+      "lang_color": "#dea584",
       "zh": {
-        "kicker": "CROSS-PLATFORM · CLI UI",
+        "kicker": "TAURI 2 · CROSS-PLATFORM",
         "lines": [
           "基于 Tauri 2 的跨平台桌面端，可视化管理",
           "Oh My Zsh 配置与 GitHub 插件。"
         ]
       },
       "en": {
-        "kicker": "CROSS-PLATFORM · CLI UI",
+        "kicker": "TAURI 2 · CROSS-PLATFORM",
         "lines": [
           "Cross-platform Oh My Zsh configuration",
           "and GitHub plugin manager built with Tauri 2."
@@ -99,7 +103,8 @@
       "repo": "Enchanted",
       "slug": "enchanted",
       "group": "agent",
-      "tag": "TypeScript · Electron",
+      "lang_label": "TypeScript",
+      "lang_color": "#3178c6",
       "zh": {
         "kicker": "MULTI-AGENT WORKBENCH",
         "lines": [
@@ -120,7 +125,8 @@
       "repo": "claude-session-tree",
       "slug": "claude-session-tree",
       "group": "agent",
-      "tag": "Claude Plugin",
+      "lang_label": "Claude Plugin",
+      "lang_color": "#d97757",
       "zh": {
         "kicker": "CLAUDE DESKTOP PANE",
         "lines": [
@@ -141,7 +147,8 @@
       "repo": "agent-skills-index",
       "slug": "agent-skills-index",
       "group": "agent",
-      "tag": "Python · Catalog",
+      "lang_label": "Python",
+      "lang_color": "#3572A5",
       "zh": {
         "kicker": "SKILLS INDEX · HOOKS",
         "lines": [
@@ -162,7 +169,8 @@
       "repo": "design-integrity-guardrails",
       "slug": "design-integrity-guardrails",
       "group": "agent",
-      "tag": "Python · Guardrails",
+      "lang_label": "Python",
+      "lang_color": "#3572A5",
       "zh": {
         "kicker": "CODING GUARDRAILS",
         "lines": [

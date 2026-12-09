@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="218" viewBox="0 0 860 218" role="img" aria-label="LuckyE — The best people in life are free.">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="214" viewBox="0 0 860 214" role="img" aria-label="LuckyE — The best people in life are free.">
   <title>LuckyE — The best people in life are free.</title>
   <style>
-    .kicker { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10px; letter-spacing: 1.8px; fill: #967630; }
-    .title { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "Times New Roman", serif; font-size: 40px; font-weight: 600; letter-spacing: 0.4px; fill: #141413; }
-    .quote { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "Times New Roman", serif; font-size: 16.5px; font-style: italic; letter-spacing: 0.3px; fill: #5c5852; }
-    .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Helvetica Neue", sans-serif; font-size: 12px; letter-spacing: 0.8px; fill: #8a847b; }
-    .micro { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 9px; letter-spacing: 1.2px; fill: #8a847b; }
+    .kicker { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10px; letter-spacing: 1.6px; fill: #818b98; }
+    .title { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "Times New Roman", serif; font-size: 40px; font-weight: 600; letter-spacing: 0.4px; fill: #1f2328; }
+    .quote { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "Times New Roman", serif; font-size: 16.5px; font-style: italic; letter-spacing: 0.3px; fill: #59636e; }
+    .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Helvetica Neue", sans-serif; font-size: 12px; letter-spacing: 0.8px; fill: #818b98; }
+    .micro { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 9px; letter-spacing: 1.2px; fill: #818b98; }
 
-    .sway-a { transform-origin: 600px 44px; animation: swayA 8.4s ease-in-out infinite; }
-    .sway-b { transform-origin: 692px 44px; animation: swayB 9.8s ease-in-out infinite; }
-    .sway-c { transform-origin: 778px 44px; animation: swayC 7.6s ease-in-out infinite; }
+    .sway-a { transform-origin: 604px 44px; animation: swayA 8.4s ease-in-out infinite; }
+    .sway-b { transform-origin: 694px 44px; animation: swayB 9.8s ease-in-out infinite; }
+    .sway-c { transform-origin: 780px 44px; animation: swayC 7.6s ease-in-out infinite; }
     .twinkle { animation: twinkle 5.2s ease-in-out infinite; }
     .spark-1 { animation: spark 6.4s ease-in-out infinite; }
     .spark-2 { animation: spark 7.8s ease-in-out 1.8s infinite; }
@@ -28,84 +28,88 @@
     }
     @keyframes twinkle {
       0%, 100% { opacity: 0.22; }
-      50% { opacity: 0.62; }
+      50% { opacity: 0.65; }
     }
     @keyframes spark {
-      0%, 100% { opacity: 0.18; }
-      50% { opacity: 0.78; }
+      0%, 100% { opacity: 0.16; }
+      50% { opacity: 0.72; }
     }
     @media (prefers-reduced-motion: reduce) {
       .sway-a, .sway-b, .sway-c, .twinkle, .spark-1, .spark-2 { animation: none; }
     }
   </style>
 
-  <!-- Outer museum plate -->
-  <rect x="0.5" y="0.5" width="859" height="217" rx="12" fill="#f5f2eb" stroke="#dbd5c9" stroke-width="1"/>
+  <defs>
+    <clipPath id="hero-clip">
+      <rect x="0.5" y="0.5" width="859" height="213" rx="10"/>
+    </clipPath>
+  </defs>
 
-  <!-- Archival corner crop marks -->
-  <g stroke="#967630" stroke-width="1" stroke-opacity="0.55" fill="none">
-    <path d="M 16 26 L 16 16 L 26 16"/>
-    <path d="M 834 16 L 844 16 L 844 26"/>
-    <path d="M 16 192 L 16 202 L 26 202"/>
-    <path d="M 834 202 L 844 202 L 844 192"/>
+  <!-- Native GitHub surface frame -->
+  <rect x="0.5" y="0.5" width="859" height="213" rx="10" fill="#ffffff" stroke="#d1d9e0" stroke-width="1"/>
+  <!-- Quiet monochrome right gallery alcove -->
+  <rect x="530" y="0.5" width="329.5" height="213" fill="#f6f8fa" clip-path="url(#hero-clip)"/>
+  <line x1="530" y1="0.5" x2="530" y2="213.5" stroke="#eaeef2" stroke-width="1"/>
+
+  <!-- Subtle darkroom corner crop marks -->
+  <g stroke="#818b98" stroke-width="1" stroke-opacity="0.55" fill="none">
+    <path d="M 16 25 L 16 16 L 25 16"/>
+    <path d="M 835 16 L 844 16 L 844 25"/>
+    <path d="M 16 189 L 16 198 L 25 198"/>
+    <path d="M 835 198 L 844 198 L 844 189"/>
   </g>
 
   <!-- Left editorial typography -->
-  <text x="40" y="47" class="kicker">CATALOGUE · EST. 2019 · @a1024053774</text>
-  <text x="40" y="102" class="title">LuckyE</text>
-  <text x="40" y="137" class="quote">“The best people in life are free.”</text>
+  <text x="38" y="47" class="kicker">CATALOGUE · EST. 2019 · @a1024053774</text>
+  <text x="38" y="101" class="title">LuckyE</text>
+  <text x="38" y="135" class="quote">“The best people in life are free.”</text>
 
-  <line x1="40" y1="164" x2="486" y2="164" stroke="#dbd5c9" stroke-width="1"/>
-  <text x="40" y="186" class="sub">macOS Utilities · Agent Workbenches · Guardrails</text>
+  <line x1="38" y1="160" x2="490" y2="160" stroke="#eaeef2" stroke-width="1"/>
+  <text x="38" y="182" class="sub">macOS Utilities · Agent Workbenches · Guardrails</text>
 
-  <!-- Subtle vertical museum separator -->
-  <line x1="528" y1="30" x2="528" y2="188" stroke="#dbd5c9" stroke-width="1" stroke-dasharray="2 4"/>
-
-  <!-- Right suspended gallery mobile -->
+  <!-- Right suspended monochrome gallery mobile -->
   <g>
-    <!-- Horizontal brass wire & mounting pins -->
-    <line x1="556" y1="44" x2="822" y2="44" stroke="#b8b0a1" stroke-width="1"/>
-    <circle cx="556" cy="44" r="2.2" fill="#967630"/>
-    <circle cx="822" cy="44" r="2.2" fill="#967630"/>
+    <line x1="560" y1="44" x2="824" y2="44" stroke="#afb8c1" stroke-width="1"/>
+    <circle cx="560" cy="44" r="2.2" fill="#1f2328" opacity="0.65"/>
+    <circle cx="824" cy="44" r="2.2" fill="#1f2328" opacity="0.65"/>
 
-    <!-- Ambient quiet stars -->
-    <path class="spark-1" d="M 646 70 L 647.4 73.6 L 651 75 L 647.4 76.4 L 646 80 L 644.6 76.4 L 641 75 L 644.6 73.6 Z" fill="#967630"/>
-    <path class="spark-2" d="M 738 158 L 739.1 160.9 L 742 162 L 739.1 163.1 L 738 166 L 736.9 163.1 L 734 162 L 736.9 160.9 Z" fill="#967630"/>
+    <!-- Ambient quiet micro-stars -->
+    <path class="spark-1" d="M 650 69 L 651.3 72.7 L 655 74 L 651.3 75.3 L 650 79 L 648.7 75.3 L 645 74 L 648.7 72.7 Z" fill="#bf8700"/>
+    <path class="spark-2" d="M 740 155 L 741.1 157.9 L 744 159 L 741.1 160.1 L 740 163 L 738.9 160.1 L 736 159 L 738.9 157.9 Z" fill="#818b98"/>
 
     <!-- Charm A: Hanging paper slip (nod to EnCopy) -->
     <g class="sway-a">
-      <circle cx="600" cy="44" r="1.6" fill="#b8b0a1"/>
-      <line x1="600" y1="44" x2="600" y2="82" stroke="#b8b0a1" stroke-width="1"/>
-      <rect x="596" y="79" width="8" height="5" rx="1" fill="#967630" opacity="0.85"/>
-      <rect x="580" y="83" width="40" height="52" rx="2.5" fill="#ebe6dc" stroke="#dbd5c9" stroke-width="1"/>
-      <line x1="588" y1="97" x2="612" y2="97" stroke="#8a847b" stroke-width="1" stroke-linecap="round"/>
-      <line x1="588" y1="106" x2="607" y2="106" stroke="#8a847b" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
-      <line x1="588" y1="115" x2="610" y2="115" stroke="#8a847b" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
-      <circle cx="600" cy="126" r="1.6" fill="#967630" opacity="0.8"/>
+      <circle cx="604" cy="44" r="1.5" fill="#afb8c1"/>
+      <line x1="604" y1="44" x2="604" y2="80" stroke="#afb8c1" stroke-width="1"/>
+      <rect x="600" y="77" width="8" height="5" rx="1" fill="#59636e"/>
+      <rect x="584" y="81" width="40" height="52" rx="2.5" fill="#ffffff" stroke="#d1d9e0" stroke-width="1"/>
+      <line x1="592" y1="95" x2="616" y2="95" stroke="#59636e" stroke-width="1.1" stroke-linecap="round"/>
+      <line x1="592" y1="104" x2="611" y2="104" stroke="#818b98" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
+      <line x1="592" y1="113" x2="614" y2="113" stroke="#818b98" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+      <circle cx="604" cy="124" r="1.5" fill="#bf8700" opacity="0.85"/>
     </g>
 
-    <!-- Charm B: Suspended four-point gilt star (center focal) -->
+    <!-- Charm B: Suspended four-point star (center focal) -->
     <g class="sway-b">
-      <circle cx="692" cy="44" r="1.6" fill="#b8b0a1"/>
-      <line x1="692" y1="44" x2="692" y2="106" stroke="#b8b0a1" stroke-width="1"/>
-      <circle class="twinkle" cx="692" cy="126" r="24" fill="none" stroke="#967630" stroke-width="0.9" stroke-dasharray="2 3"/>
-      <circle class="twinkle" cx="692" cy="126" r="15" fill="#967630" opacity="0.14"/>
-      <path d="M 692 106 L 695.8 122.2 L 712 126 L 695.8 129.8 L 692 146 L 688.2 129.8 L 672 126 L 688.2 122.2 Z" fill="#967630"/>
-      <circle cx="692" cy="126" r="2.2" fill="#f5f2eb"/>
+      <circle cx="694" cy="44" r="1.5" fill="#afb8c1"/>
+      <line x1="694" y1="44" x2="694" y2="104" stroke="#afb8c1" stroke-width="1"/>
+      <circle class="twinkle" cx="694" cy="124" r="24" fill="none" stroke="#bf8700" stroke-width="0.9" stroke-dasharray="2 3"/>
+      <circle class="twinkle" cx="694" cy="124" r="15" fill="#bf8700" opacity="0.14"/>
+      <path d="M 694 104 L 697.8 120.2 L 714 124 L 697.8 127.8 L 694 144 L 690.2 127.8 L 674 124 L 690.2 120.2 Z" fill="#1f2328"/>
+      <circle cx="694" cy="124" r="2.3" fill="#bf8700"/>
     </g>
 
-    <!-- Charm C: Miniature gallery frame (nod to EnWallPaper) -->
+    <!-- Charm C: Miniature gallery frame (nod to EnWallPaper & 遠山江浸月) -->
     <g class="sway-c">
-      <circle cx="778" cy="44" r="1.6" fill="#b8b0a1"/>
-      <line x1="778" y1="44" x2="778" y2="78" stroke="#b8b0a1" stroke-width="1"/>
-      <rect x="756" y="78" width="44" height="56" rx="2" fill="#ebe6dc" stroke="#967630" stroke-width="1" stroke-opacity="0.75"/>
-      <rect x="763" y="85" width="30" height="36" fill="#f5f2eb" stroke="#dbd5c9" stroke-width="0.8"/>
-      <!-- Tiny mountain & moon motif (遠山江浸月) -->
-      <circle cx="785" cy="94" r="3" fill="#967630" opacity="0.75"/>
-      <path d="M 763 116 L 772 105 L 780 112 L 786 107 L 793 116 Z" fill="#8a847b" opacity="0.45"/>
-      <line x1="769" y1="127" x2="787" y2="127" stroke="#8a847b" stroke-width="1" opacity="0.65"/>
+      <circle cx="780" cy="44" r="1.5" fill="#afb8c1"/>
+      <line x1="780" y1="44" x2="780" y2="76" stroke="#afb8c1" stroke-width="1"/>
+      <rect x="758" y="76" width="44" height="56" rx="2" fill="#ffffff" stroke="#d1d9e0" stroke-width="1"/>
+      <rect x="765" y="83" width="30" height="36" fill="#f6f8fa" stroke="#eaeef2" stroke-width="0.8"/>
+      <circle cx="787" cy="92" r="3" fill="#bf8700" opacity="0.8"/>
+      <path d="M 765 114 L 774 103 L 782 110 L 788 105 L 795 114 Z" fill="#59636e" opacity="0.45"/>
+      <line x1="771" y1="125" x2="789" y2="125" stroke="#818b98" stroke-width="1" opacity="0.65"/>
     </g>
 
-    <text x="689" y="186" text-anchor="middle" class="micro">NO. 01 — ARCHIVAL EDITION</text>
+    <text x="694" y="182" text-anchor="middle" class="micro">NO. 01 — ARCHIVAL EDITION</text>
   </g>
 </svg>
