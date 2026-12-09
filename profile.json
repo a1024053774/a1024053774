@@ -122,23 +122,23 @@
     },
     {
       "index": "06",
-      "repo": "claude-session-tree",
-      "slug": "claude-session-tree",
+      "repo": "CCSwift",
+      "slug": "ccswift",
       "group": "agent",
-      "lang_label": "Claude Plugin",
-      "lang_color": "#d97757",
+      "lang_label": "Rust · GPUI",
+      "lang_color": "#dea584",
       "zh": {
-        "kicker": "CLAUDE DESKTOP PANE",
+        "kicker": "CLAUDE SIDE PANEL · SWITCHER",
         "lines": [
-          "四层会话树面板（父组→子组→项目→会话），",
-          "带颜色与状态汇总，切换账号不丢失。"
+          "Claude 桌面端侧边会话面板与一键切号工具，",
+          "分离切换桌面端与 CLI 账号，一表查看 5h/7d 用量。"
         ]
       },
       "en": {
-        "kicker": "CLAUDE DESKTOP PANE",
+        "kicker": "CLAUDE SIDE PANEL · SWITCHER",
         "lines": [
-          "Four-level session tree for Claude Desktop:",
-          "colours, live status & cross-account persistence."
+          "Claude session side panel & account switcher:",
+          "separate Desktop/CLI accounts & 5h/7d usage."
         ]
       }
     },

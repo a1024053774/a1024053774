@@ -29,13 +29,13 @@
 ### Agent 工作台与护栏
 
 <p align="center">
-  <a href="https://github.com/a1024053774/Enchanted"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/card-enchanted-zh-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/card-enchanted-zh-light.svg"><img src="assets/generated/card-enchanted-zh-light.svg" width="48%" alt="Enchanted"></picture></a>&nbsp;&nbsp;<a href="https://github.com/a1024053774/claude-session-tree"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/card-claude-session-tree-zh-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/card-claude-session-tree-zh-light.svg"><img src="assets/generated/card-claude-session-tree-zh-light.svg" width="48%" alt="claude-session-tree"></picture></a>
+  <a href="https://github.com/a1024053774/Enchanted"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/card-enchanted-zh-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/card-enchanted-zh-light.svg"><img src="assets/generated/card-enchanted-zh-light.svg" width="48%" alt="Enchanted"></picture></a>&nbsp;&nbsp;<a href="https://github.com/a1024053774/CCSwift"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/card-ccswift-zh-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/card-ccswift-zh-light.svg"><img src="assets/generated/card-ccswift-zh-light.svg" width="48%" alt="CCSwift"></picture></a>
 </p>
 <p align="center">
   <a href="https://github.com/a1024053774/agent-skills-index"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/card-agent-skills-index-zh-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/card-agent-skills-index-zh-light.svg"><img src="assets/generated/card-agent-skills-index-zh-light.svg" width="48%" alt="agent-skills-index"></picture></a>&nbsp;&nbsp;<a href="https://github.com/a1024053774/design-integrity-guardrails"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/card-design-integrity-guardrails-zh-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/card-design-integrity-guardrails-zh-light.svg"><img src="assets/generated/card-design-integrity-guardrails-zh-light.svg" width="48%" alt="design-integrity-guardrails"></picture></a>
 </p>
 <p align="center">
-  <sub>产品页直达：<a href="https://a1024053774.github.io/Enchanted/">Enchanted ↗</a> &nbsp;·&nbsp; <a href="https://a1024053774.github.io/claude-session-tree/">claude-session-tree（可点击交互演示）↗</a> &nbsp;·&nbsp; <a href="https://a1024053774.github.io/CCSwift/">CCSwift ↗</a> &nbsp;·&nbsp; <a href="https://sitecraft.luckye.online">SiteCraft ↗</a></sub>
+  <sub>产品页直达：<a href="https://a1024053774.github.io/Enchanted/">Enchanted ↗</a> &nbsp;·&nbsp; <a href="https://a1024053774.github.io/CCSwift/">CCSwift ↗</a> &nbsp;·&nbsp; <a href="https://sitecraft.luckye.online">SiteCraft ↗</a></sub>
 </p>
 
 <br>
