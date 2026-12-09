@@ -50,7 +50,7 @@
   <rect x="382.0" y="92.9" width="7" height="5.1" rx="2" fill="#caa44f" opacity="0.95"/>
   <rect x="398.0" y="58.7" width="7" height="39.3" rx="2" fill="#caa44f" opacity="0.95"/>
   <rect x="414.0" y="76.9" width="7" height="21.1" rx="2" fill="#caa44f" opacity="0.95"/>
-  <rect x="430.0" y="88.1" width="7" height="9.9" rx="2" fill="#caa44f" opacity="0.95"/>
+  <rect x="430.0" y="87.7" width="7" height="10.3" rx="2" fill="#caa44f" opacity="0.95"/>
   <text x="28" y="113" class="micro">Jun 2026</text>
   <text x="435" y="113" text-anchor="end" class="micro">now</text>
 
@@ -59,13 +59,13 @@
 
   <!-- Right: 2x2 archival metrics -->
   <text x="484" y="29" class="label">ORIGINAL REPOS</text>
-  <text x="484" y="55" class="val">34</text>
+  <text x="484" y="55" class="val">35</text>
 
   <text x="644" y="29" class="label">TOTAL STARS</text>
   <text x="644" y="55" class="val">71</text>
 
   <text x="484" y="81" class="label">LAST 12M ACTIVITY</text>
-  <text x="484" y="106" class="val">3,512</text>
+  <text x="484" y="106" class="val">3,514</text>
 
   <text x="644" y="81" class="label">LATEST SHIP</text>
   <circle class="live-ring" cx="650" cy="97.5" r="5" fill="#caa44f" opacity="0.22"/>
