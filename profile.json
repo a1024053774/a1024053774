@@ -153,14 +153,14 @@
         "kicker": "SKILLS INDEX · HOOKS",
         "lines": [
           "可复用 Agent Skills 的统一发现与安装索引，",
-          "收口 11 项工程技能与跨仓库检查 hooks。"
+          "收口各类工程技能与跨仓库检查 hooks。"
         ]
       },
       "en": {
         "kicker": "SKILLS INDEX · HOOKS",
         "lines": [
           "Canonical discovery & installation catalog",
-          "for 11 reusable Agent Skills and shared hooks."
+          "for reusable Agent Skills and shared hooks."
         ]
       }
     },

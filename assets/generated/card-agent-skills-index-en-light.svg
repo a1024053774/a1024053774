@@ -45,7 +45,7 @@
   <!-- Title & description -->
   <text x="20" y="58" class="title">agent-skills-index</text>
   <text x="20" y="84" class="desc">Canonical discovery &amp; installation catalog</text>
-  <text x="20" y="103" class="desc">for 11 reusable Agent Skills and shared hooks.</text>
+  <text x="20" y="103" class="desc">for reusable Agent Skills and shared hooks.</text>
 
   <!-- Live repository metrics strip -->
   <circle cx="24.0" cy="145.0" r="4" fill="#3572A5"/>

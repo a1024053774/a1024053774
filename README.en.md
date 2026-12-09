@@ -10,10 +10,6 @@
   <a href="README.md">简体中文</a> &nbsp;·&nbsp; <strong>English</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://a1024053774.github.io">Blog</a> &nbsp;·&nbsp; <a href="https://x.com/smallgodgirl">X (@smallgodgirl)</a>
 </p>
 
-<p align="center">
-  <sub>Building tactile macOS utilities, plus workbenches, guardrails, and reusable skills for AI coding agents.</sub>
-</p>
-
 <br>
 
 ### Desktop Utilities
@@ -51,12 +47,10 @@ All independently maintained engineering and writing skills are indexed at [agen
 | Skill Repository | Role |
 | :--- | :--- |
 | [reality-evidence-engineering](https://github.com/a1024053774/reality-evidence-engineering) | Reality-first engineering gates and evidence-first testing with frozen acceptance surfaces |
-| [frontend-production-skill](https://github.com/a1024053774/frontend-production-skill) | Shipping-grade web frontends: product voice, one visual family, restraint in motion, page-by-page review |
 | [architecture-flow-map-skill](https://github.com/a1024053774/architecture-flow-map-skill) | Evidence-checked interactive HTML map replaying how a real codebase runs step by step |
 | [project-map-skill](https://github.com/a1024053774/project-map-skill) | Local-markdown project map for agents: decisions index, computed frontier, stale checks |
 | [grilling-skill](https://github.com/a1024053774/grilling-skill) | Persistent round-based grilling to stress-test plans and design decisions before coding |
 | [paper-annotation-skill](https://github.com/a1024053774/paper-annotation-skill) | Turns an English paper into a standalone two-column annotated HTML page with argument highlights |
-| [document-writing-skill](https://github.com/a1024053774/document-writing-skill) | Multilingual document writing: natural prose, semantic fidelity, and encoding protection |
 
 <br>
 

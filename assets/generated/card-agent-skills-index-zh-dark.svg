@@ -45,7 +45,7 @@
   <!-- Title & description -->
   <text x="20" y="58" class="title">agent-skills-index</text>
   <text x="20" y="84" class="desc">可复用 Agent Skills 的统一发现与安装索引，</text>
-  <text x="20" y="103" class="desc">收口 11 项工程技能与跨仓库检查 hooks。</text>
+  <text x="20" y="103" class="desc">收口各类工程技能与跨仓库检查 hooks。</text>
 
   <!-- Live repository metrics strip -->
   <circle cx="24.0" cy="145.0" r="4" fill="#3572A5"/>

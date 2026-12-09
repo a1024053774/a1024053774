@@ -10,10 +10,6 @@
   <strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.en.md">English</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://a1024053774.github.io">遠山江浸月 Blog</a> &nbsp;·&nbsp; <a href="https://x.com/smallgodgirl">X (@smallgodgirl)</a>
 </p>
 
-<p align="center">
-  <sub>做趁手的 macOS 桌面小工具，也给 AI Coding Agent 立规矩、搭工作台。</sub>
-</p>
-
 <br>
 
 ### 桌面工具
@@ -51,12 +47,10 @@
 | 技能仓库 | 职责 |
 | :--- | :--- |
 | [reality-evidence-engineering](https://github.com/a1024053774/reality-evidence-engineering) | 事实优先工程（先验证再动工）与证据优先测试（红绿验证、验收面冻结） |
-| [frontend-production-skill](https://github.com/a1024053774/frontend-production-skill) | 面向交付的前端规范：产品语感、统一视觉家族、动效克制与逐页审查 |
 | [architecture-flow-map-skill](https://github.com/a1024053774/architecture-flow-map-skill) | 基于源码实证的交互式运行架构流图，逐步回放核心场景 |
 | [project-map-skill](https://github.com/a1024053774/project-map-skill) | 面向 Agent 的本地 Markdown 项目地图、决策索引与文档过期检查 |
 | [grilling-skill](https://github.com/a1024053774/grilling-skill) | 多轮持久化决策压测，在动手前把方案和边界问透 |
 | [paper-annotation-skill](https://github.com/a1024053774/paper-annotation-skill) | 将英文学术论文生成双栏高亮、逐段意译与批注的独立 HTML |
-| [document-writing-skill](https://github.com/a1024053774/document-writing-skill) | 多语言自然文档写作、忠实翻译与编码保护 |
 
 <br>
 
