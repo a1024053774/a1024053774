@@ -56,11 +56,11 @@
   <rect x="316.0" y="48.0" width="7" height="50.0" rx="2" fill="#e6edf3" opacity="0.8"/>
   <rect x="332.0" y="74.3" width="7" height="23.7" rx="2" fill="#6e7681" opacity="0.65"/>
   <rect x="348.0" y="82.4" width="7" height="15.6" rx="2" fill="#6e7681" opacity="0.65"/>
-  <rect x="364.0" y="77.5" width="7" height="20.5" rx="2" fill="#6e7681" opacity="0.65"/>
-  <rect x="380.0" y="92.9" width="7" height="5.1" rx="2" fill="#e6edf3" opacity="0.92"/>
+  <rect x="364.0" y="74.8" width="7" height="23.2" rx="2" fill="#6e7681" opacity="0.65"/>
+  <rect x="380.0" y="92.4" width="7" height="5.6" rx="2" fill="#e6edf3" opacity="0.92"/>
   <rect x="396.0" y="58.7" width="7" height="39.3" rx="2" fill="#e6edf3" opacity="0.92"/>
   <rect x="412.0" y="76.9" width="7" height="21.1" rx="2" fill="#e6edf3" opacity="0.92"/>
-  <rect x="428.0" y="86.4" width="7" height="11.6" rx="2" fill="#e6edf3" opacity="0.92"/>
+  <rect x="428.0" y="83.7" width="7" height="14.3" rx="2" fill="#e6edf3" opacity="0.92"/>
   <text x="28" y="113" class="micro">Jun 2026</text>
   <text x="435" y="113" text-anchor="end" class="micro">now</text>
 
@@ -69,13 +69,13 @@
 
   <!-- Right: 2x2 metrics -->
   <text x="484" y="29" class="label">ORIGINAL REPOS</text>
-  <text x="484" y="55" class="val">35</text>
+  <text x="484" y="55" class="val">36</text>
 
   <text x="644" y="29" class="label">TOTAL STARS</text>
   <text x="644" y="55" class="val">71</text>
 
   <text x="484" y="81" class="label">LAST 12M ACTIVITY</text>
-  <text x="484" y="106" class="val">3,523</text>
+  <text x="484" y="106" class="val">3,584</text>
 
   <text x="644" y="81" class="label">LATEST SHIP</text>
   <circle class="live-ring" cx="650" cy="97.5" r="5" fill="#3fb950" opacity="0.22"/>
