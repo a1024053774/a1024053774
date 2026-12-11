@@ -12,7 +12,7 @@
     .meta-num-hi { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 600; fill: #1f2328; }
     .fresh { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #818b98; }
 
-    .pulse-ring { transform-origin: 357.9px 145.0px; animation: pulseRing 3.6s ease-in-out infinite; }
+    .pulse-ring { transform-origin: 349.7px 145.0px; animation: pulseRing 3.6s ease-in-out infinite; }
     @keyframes pulseRing {
       0%, 100% { opacity: 0.16; transform: scale(0.85); }
       50% { opacity: 0.45; transform: scale(1.25); }
@@ -58,7 +58,7 @@
   <text x="159.2" y="148.8" class="meta-num">6</text>
   <g transform="translate(179.9, 139.0) scale(0.75)"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z" fill="#818b98"/></g>
   <text x="196.9" y="148.8" class="meta-num">684</text>
-  <circle class="pulse-ring" cx="357.9" cy="145.0" r="4.8" fill="#1f883d" opacity="0.22"/>
-  <circle cx="357.9" cy="145.0" r="2.5" fill="#1f883d"/>
-  <text x="400" y="148.8" text-anchor="end" class="fresh">2 天前</text>
+  <circle class="pulse-ring" cx="349.7" cy="145.0" r="4.8" fill="#1f883d" opacity="0.22"/>
+  <circle cx="349.7" cy="145.0" r="2.5" fill="#1f883d"/>
+  <text x="400" y="148.8" text-anchor="end" class="fresh">今日更新</text>
 </svg>

@@ -60,5 +60,5 @@
   <text x="201.0" y="148.8" class="meta-num">93</text>
   <circle class="pulse-ring" cx="357.9" cy="145.0" r="4.8" fill="#3fb950" opacity="0.22"/>
   <circle cx="357.9" cy="145.0" r="2.5" fill="#3fb950"/>
-  <text x="400" y="148.8" text-anchor="end" class="fresh">2 天前</text>
+  <text x="400" y="148.8" text-anchor="end" class="fresh">3 天前</text>
 </svg>

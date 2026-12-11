@@ -60,7 +60,7 @@
   <rect x="380.0" y="92.4" width="7" height="5.6" rx="2" fill="#1f2328" opacity="0.92"/>
   <rect x="396.0" y="58.7" width="7" height="39.3" rx="2" fill="#1f2328" opacity="0.92"/>
   <rect x="412.0" y="76.9" width="7" height="21.1" rx="2" fill="#1f2328" opacity="0.92"/>
-  <rect x="428.0" y="79.6" width="7" height="18.4" rx="2" fill="#1f2328" opacity="0.92"/>
+  <rect x="428.0" y="77.6" width="7" height="20.4" rx="2" fill="#1f2328" opacity="0.92"/>
   <text x="28" y="113" class="micro">2026.06</text>
   <text x="435" y="113" text-anchor="end" class="micro">本周</text>
 
@@ -75,13 +75,13 @@
   <text x="644" y="55" class="val">70</text>
 
   <text x="484" y="81" class="label">近一年公开贡献</text>
-  <text x="484" y="106" class="val">3,626</text>
+  <text x="484" y="106" class="val">3,650</text>
 
   <text x="644" y="81" class="label">最近更新</text>
   <circle class="live-ring" cx="650" cy="97.5" r="5" fill="#1f883d" opacity="0.22"/>
   <circle cx="650" cy="97.5" r="2.6" fill="#1f883d"/>
-  <text x="662" y="101.5" class="ship">EnWallPaper · v0.1.0</text>
+  <text x="662" y="101.5" class="ship">EnWallPaper · windows-v0…</text>
 
   <!-- Footer timestamp -->
-  <text x="832" y="139" text-anchor="end" class="foot">GITHUB ACTION 自动同步 · 2026-12-10 UTC</text>
+  <text x="832" y="139" text-anchor="end" class="foot">GITHUB ACTION 自动同步 · 2026-12-11 UTC</text>
 </svg>
